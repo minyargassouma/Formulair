@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projet formulaire</title>
+<link rel="stylesheet" type="text/css" href="indx.css" />
+<style>
+/* === VIDEO SPLASH === */
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* --- SPLASH PAGE --- */
+.splash {
+  position: fixed;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+  font-size:2rem;
+  text-align:center;
+  background: rgba(0,0,0,0.3);
+  z-index:10;
+}
+
+.logo {
+  font-size:3rem;
+  font-weight:bold;
+  margin-bottom:20px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+#mainContent {
+  display:none;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== VIDEO DE FOND ===== -->
+<video autoplay muted loop id="bgVideo">
+    <source src="Média1.mp4" type="video/mp4">
+    Votre navigateur ne supporte pas la vidéo.
+</video>
+
+<!-- ===== PAGE DE GARDE ===== -->
+<div class="splash">
+  <div class="logo">Bienvenue</div>
+  <div>Chargement de votre formulaire...</div>
+</div>
+
+<div id="mainContent">
+
+<!-- Formulaire d'inscription -->
+<fieldset>
+<legend>Formulaire d'inscription</legend>
+<form id="registrationForm" action="#" method="post">
+<table>
+<tr><td><label for="username">Login:</label></td><td><input type="text" id="username" name="username"></td></tr>
+<tr><td><label for="password">Mot de passe:</label></td><td><input type="password" id="password" name="password"></td></tr>
+<tr><td><label for="email">Email:</label></td><td><input type="email" id="email" name="email" placeholder="Saisir votre Email"></td></tr>
+<tr><td><label for="date">Date de naissance:</label></td><td><input type="date" id="date" name="date"></td></tr>
+<tr><td><label>Sexe:</label></td><td><input type="radio" id="masculin" name="sexe" value="Masculin" checked><label for="masculin">Masculin</label><input type="radio" id="feminin" name="sexe" value="Féminin"><label for="feminin">Féminin</label></td></tr>
+<tr><td><label for="photo">Photo:</label></td><td><input type="file"></td></tr>
+<tr><td><label for="pays">Pays:</label></td><td><select id="pays" name="pays"><option value="France">France</option><option value="Allemagne">Allemagne</option><option value="Maroc">Maroc</option><option value="Tunisie">Tunisie</option></select></td></tr>
+<tr><td><label for="nombre">Année d'inscription:</label></td><td><input type="number" id="nombre" name="nombre"></td></tr>
+<tr><td><label for="langages">Langues préférées:</label></td><td><select id="langages" name="langages" multiple size="4"><option value="javascript">JavaScript</option><option value="python">Python</option><option value="C">C</option><option value="C++">C++</option><option value="PHP">PHP</option></select></td></tr>
+<tr><td>Domaine:</td><td><label><input type="checkbox" name="domaine" value="informatique"> Informatique</label><br><label><input type="checkbox" name="domaine" value="gestion"> Gestion</label><br><label><input type="checkbox" name="domaine" value="maintenance"> Maintenance</label><br><label><input type="checkbox" name="domaine" value="electronique"> Électronique</label></td></tr>
+</table>
+<br>
+<button type="submit">Envoyer</button>
+<button type="reset">Annuler</button>
+<p id="confirmationMessage" style="display:none; color:green;"></p>
+</form>
+</fieldset>
+
+<!-- Formulaire Coordonnées -->
+<fieldset>
+<legend>Coordonnées</legend>
+<form id="coordForm">
+<table>
+<tr><td><label for="nom">Nom:</label></td><td><input type="text" id="nom" name="nom" placeholder="Saisir votre nom"></td></tr>
+<tr><td><label for="prenom">Prénom:</label></td><td><input type="text" id="prenom" name="prenom" placeholder="Saisir votre prénom"></td></tr>
+<tr><td><label for="adresse">Adresse:</label></td><td><input type="text" id="adresse" name="adresse" placeholder="Saisir votre adresse"></td></tr>
+<tr><td><label for="telephone">Numéro de téléphone :</label></td><td><input type="tel" id="telephone" name="telephone" required></td></tr>
+<tr><td><label for="couleur">Couleur:</label></td><td><input type="color" id="couleur" name="couleur"></td></tr>
+<tr><td><label>CV</label></td><td><input type="file"></td></tr>
+</table>
+<button type="submit">Envoyer</button>
+<p id="confirmationCoord" style="display:none; color:green;"></p>
+</form>
+</fieldset>
+
+</div> <!-- fin mainContent -->
+
+<script>
+// === SPLASH PAGE + VIDEO ===
+setTimeout(() => {
+  document.querySelector('.splash').style.display = 'none';
+  document.getElementById('bgVideo').style.display = 'none';
+  document.querySelector('#mainContent').style.display = 'block';
+}, 4000);
+
+// === FORMULAIRE D'INSCRIPTION ===
+document.getElementById("registrationForm").onsubmit = function(event) {
+    event.preventDefault();
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+
+    if(username.trim() === "" || email.trim() === "") {
+        alert("Veuillez remplir tous les champs obligatoires.");
+        return;
+    }
+
+    const msg = document.getElementById("confirmationMessage");
+    msg.innerHTML = "Merci, " + username + "! Votre inscription a été soumise avec succès.";
+    msg.style.display = "block";
+}
+
+// === FORMULAIRE COORDONNEES ===
+document.getElementById("coordForm").onsubmit = function(event) {
+    event.preventDefault();
+    const nom = document.getElementById("nom").value;
+    if(nom.trim() === "") {
+        alert("Veuillez remplir votre nom.");
+        return;
+    }
+    const msg = document.getElementById("confirmationCoord");
+    msg.innerHTML = "Merci " + nom + ", vos coordonnées ont été envoyées avec succès.";
+    msg.style.display = "block";
+}
+</script>
+
+</body>
+</html>

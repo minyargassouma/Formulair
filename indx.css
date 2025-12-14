@@ -1,0 +1,100 @@
+
+body {
+    background-image: url('yuumei-water-sunset-stars-clouds-hd-wallpaper-preview.jpg'); /* Remplace par ton image */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    color: #222;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+      .page {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 20px;
+  background: rgba(63, 52, 52, 0.1); /* très transparent */
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(185, 181, 181, 0.1); /* léger effet flottant */
+  color: #f0c25e; /* texte noir lisible sur fond clair ou blanc */
+}
+
+	
+fieldset {
+    border: 2px solid #bbbbbb;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    padding: 18px 28px 18px 28px;
+    display: inline-block;
+    min-width: 650px;
+}
+
+legend {
+    font-weight: bold;
+    font-size: 2.18em;
+    padding: 0 15px;
+    color: #c269ce;
+    letter-spacing: 1px;
+}
+label {
+    font-weight: 500;
+    color: #f3f8f8;
+    min-width: 120px;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+	table {
+    border-collapse: collapse;
+}
+
+td {
+    padding: 6px 10px 6px 0;
+    vertical-align: middle;
+}
+	button[type="submit"], input[type="submit"]{
+    background: #2a4e6b;
+     border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(224,76,76,0.08);
+    transition: background 0.2s, transform 0.1s;
+}
+
+button[type="reset"], input[type="reset"] {
+    background: #da6a98;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transition: background 0.2s, transform 0.1s;
+}
+button:hover {
+  background-color: #5dc474;
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2; /* toujours derrière la splash */
+}
+
+
